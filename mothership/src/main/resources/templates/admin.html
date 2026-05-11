@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Платформа аудита контейнеров</title><link rel="icon" type="image/x-icon" href="file://wsl.localhost/fleet.png">
+    <link rel="icon" type="image/x-icon" href="/fleet.png">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="dashboard">
+    <div class="nav-buttons">
+        <button class="nav-btn" data-href="/hosts">Серверы</button>
+        <button class="nav-btn" data-href="/images">Образы</button>
+        <button class="nav-btn" data-href="/packs">Пакеты</button>
+        <button class="nav-btn" data-href="/vuls">Уязвимости</button>
+        <button class="nav-btn" data-href="/admin">Настройки</button>
+    </div>
+
+    <div class="admin-page">
+        <div class="hosts">
+            <h3 class="title-h3">Сканирование хостов</h3>
+            <div class="add-hosts">
+                <input type="file" name="file-hosts">
+                <button class="upload-hosts" id="upload-host2server">Загрузить список хостов</button>
+            </div>
+            <div class="del-host">
+                <input type="text" name="del-host-input" placeholder="введите fqdn хоста для удаления">
+                <button class="upload-hosts">Удалить хост</button>
+            </div>
+            <div class="work-btn">
+                <button class="load-hosts" id="load-hosts2client">Выгрузить список хостов</button>
+                <button class="send-hosts">Отправить на сканеры</button>
+            </div>
+        </div>
+        <div class="fleet-units">
+            <h3 class="title-h3">Распредление задач</h3>
+            <div class="add-unit">
+                <input type="file" name="file-routing">
+                <button class="upload-hosts" id="upload-routing2server">Загрузить файл маршрутизации задач</button>
+            </div>
+            <div class="work-btn">
+                <button class="load-hosts" id="load-routing2client">Выгрузить файл маршрутизации</button>
+                <button class="send-hosts">Отправить файл маршрутизации</button>
+            </div>
+        </div>
+        <div class="severity">
+            <h3 class="title-h3">Параметры критичности CVSS: — EPSS: —</h3>
+            <div class="severity-row">
+                <div class="cvss">
+                    <input type="text" name="set-cvss" placeholder=">=СVSS">
+                    <button class="btn-set-cvss" id="btn-set-cvss">Загрузить</button>
+                </div>
+                <div class="epss">
+                    <input type="text" name="set-epss" placeholder=">=EPSS">
+                    <button class="btn-set-epss" id="btn-set-epss">Загрузить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/js/tabletop.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

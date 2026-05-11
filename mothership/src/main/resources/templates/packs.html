@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Платформа аудита контейнеров</title>
+    <link rel="icon" type="image/x-icon" href="/fleet.png">
+    <link rel="stylesheet" href="/css/table.css">
+</head>
+<body>
+<div class="dashboard">
+    <div class="nav-buttons">
+        <button class="nav-btn" data-href="/hosts">Серверы</button>
+        <button class="nav-btn"  data-href="/images">Образы</button>
+        <button class="nav-btn"  data-href="/packs">Пакеты</button>
+        <button class="nav-btn"  data-href="/vuls">Уязвимости</button>
+        <button class="nav-btn"  data-href="/admin">Настройки</button>
+    </div>
+
+    <div class="info-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <span class="records-badge" id="recordsCount"></span>
+        <div class="search-row">
+            <input type="text" name="cvss" placeholder=">=CVSS" style="margin-right: 5px;">
+            <input type="text" name="epss" placeholder=">=EPSS" style="margin-right: 5px;">
+            <input type="text" name="pack" placeholder="пакет" style="margin-right: 5px;">
+            <button id="Search">Поиск</button>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table id="mainAuditTable">
+            <thead>
+                <tr>
+                    <th>Уязвимости</th>
+                    <th class="sortable" data-column-index="1" data-default-direction="desc">CVSS</th>
+                    <th class="sortable" data-column-index="2" data-default-direction="desc">EPSS</th>
+                    <th class="sortable" data-column-index="3">Пакеты</th>
+                    <th>Образы</th>
+                </tr>
+            </thead>
+            <tbody id="dynamicTableBody">
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination-container">
+        <button id="firstPage" class="pagination-btn nav-btn">«« Первая</button>
+        <button id="prevPage" class="pagination-btn nav-btn">« Назад</button>
+        <span id="pageInfo"></span>
+        <button id="nextPage" class="pagination-btn nav-btn">Вперёд »</button>
+        <button id="lastPage" class="pagination-btn nav-btn">Последняя »»</button>
+    </div>
+</div>
+<script src="/js/vulColor.js"></script>
+<script src="/js/urlParam.js"></script>
+<script src="/js/packs.js"></script>
+<script src="/js/tabletop.js"></script>
+<script src="/js/pages.js"></script>
+</body>
+</html>

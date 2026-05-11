@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Платформа аудита контейнеров</title>
+    <link rel="icon" type="image/x-icon" href="/fleet.png">
+    <link rel="stylesheet" href="/css/table.css">
+</head>
+<body>
+<div class="dashboard">
+    <div class="nav-buttons">
+        <button class="nav-btn" data-href="/hosts">Серверы</button>
+        <button class="nav-btn" data-href="/images">Образы</button>
+        <button class="nav-btn" data-href="/packs">Пакеты</button>
+        <button class="nav-btn" data-href="/vulns">Уязвимости</button>
+        <button class="nav-btn" data-href="/admin">Настройки</button>
+    </div>
+
+    <div class="info-bar">
+        <span class="records-badge" id="recordsCount"></span>
+        <div class="search-row">
+            <input type="text" name="cvss" placeholder=">=CVSS">
+            <input type="text" name="epss" placeholder=">=EPSS">
+            <input type="text" name="seg" placeholder="Сегмент">
+            <input type="text" name="state" placeholder="Статус">
+            <input type="text" name="server" placeholder="Сервер">
+            <input type="text" name="system" placeholder="Система">
+            <input type="text" name="admin" placeholder="Администратор">
+            <input type="text" name="ip" placeholder="IP адрес">
+            <input type="text" name="time" placeholder="Время">
+            <button id="Search">Поиск</button>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table id="mainAuditTable">
+            <thead>
+                <tr>
+                    <th>Образы</th>
+                    <th class="sortable" data-column-index="1" data-default-direction="desc">CVSS</th>
+                    <th class="sortable" data-column-index="2" data-default-direction="desc">EPSS</th>
+                    <th class="sortable" data-column-index="3">Сегм</th>
+                    <th class="sortable" data-column-index="4">Статус</th>
+                    <th class="sortable" data-column-index="5">Сервер</th>
+                    <th class="sortable" data-column-index="6">IP адрес</th>
+                    <th class="sortable" data-column-index="7">Система</th>
+                    <th class="sortable" data-column-index="8">Администратор</th>
+                    <th class="sortable" data-column-index="9" data-default-direction="desc">Время сканирования</th>
+                    <th>Анализ конфигов</th>
+                    <th>Анализ возможностей</th>
+                </tr>
+            </thead>
+            <tbody id="dynamicTableBody">
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="pagination-container">
+        <button id="firstPage" class="pagination-btn nav-btn">«« Первая</button>
+        <button id="prevPage" class="pagination-btn nav-btn">« Назад</button>
+        <span id="pageInfo"></span>
+        <button id="nextPage" class="pagination-btn nav-btn">Вперёд »</button>
+        <button id="lastPage" class="pagination-btn nav-btn">Последняя »»</button>
+    </div>
+
+</div>
+
+<script src="/js/vulColor.js"></script>
+<script src="/js/urlParam.js"></script>
+<script src="/js/hosts.js"></script>
+<script src="/js/tabletop.js"></script>
+<script src="/js/pages.js"></script>
+</body>
+</html>

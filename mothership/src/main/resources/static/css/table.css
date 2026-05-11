@@ -1,0 +1,533 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0a0c0f;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.dashboard {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* ==================== КНОПКИ - ОБЩИЙ СТИЛЬ ==================== */
+button {
+    background: #1e2a36;
+    border: none;
+    border-radius: 40px;
+    color: #d4e6ff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    padding: 10px 28px;
+}
+
+button:hover {
+    background: #2e4a6a;
+    color: white;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+button:disabled:hover {
+    background: #1e2a36;
+    color: #d4e6ff;
+    transform: none;
+}
+
+/* ==================== НАВИГАЦИОННЫЕ КНОПКИ ==================== */
+.nav-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+    background: #0f1115;
+    padding: 12px 20px;
+    border-radius: 60px;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.nav-btn {
+    background: #1e2a36;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #d4e6ff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    letter-spacing: 0.5px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.nav-btn:hover {
+    background: #2e4a6a;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.nav-btn:active {
+    transform: translateY(1px);
+}
+
+.nav-btn.active {
+    background: #007acc;
+    color: white;
+    box-shadow: 0 0 8px rgba(0,122,204,0.5);
+}
+
+/* ==================== КНОПКА ПОИСКА ==================== */
+#Search {
+    background: #1e2a36;
+    border: none;
+    border-radius: 40px;
+    color: #d4e6ff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    padding: 8px 20px;
+    white-space: nowrap;
+}
+
+#Search:hover {
+    background: #2e4a6a;
+    color: white;
+    transform: translateY(-2px);
+}
+
+#Search:active {
+    transform: translateY(1px);
+}
+
+/* ==================== СТРОКА ПОИСКА ==================== */
+.search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.search-row input {
+    background: #1a1e24;
+    border: 1px solid #3a4048;
+    border-radius: 30px;
+    color: #e9ecef;
+    font-size: 0.8rem;
+    padding: 8px 14px;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    min-width: 100px;
+}
+
+.search-row input:focus {
+    outline: none;
+    border-color: #007acc;
+    box-shadow: 0 0 0 2px rgba(0,122,204,0.2);
+}
+
+.search-row input::placeholder {
+    color: #6c757d;
+    font-size: 0.75rem;
+}
+
+/* ==================== КНОПКИ ДЕЙСТВИЙ В СТРОКАХ ТАБЛИЦЫ ==================== */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.row-action-btn,
+.btn-rescan {
+    background: #2a3743;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #eef4ff;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+}
+
+.row-action-btn:hover,
+.btn-rescan:hover {
+    background: #2e4a6a;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.row-action-btn:active,
+.btn-rescan:active {
+    transform: translateY(1px);
+}
+
+.row-action-btn.confing {
+    background: #1f5e3a;
+}
+
+.row-action-btn.confing:hover {
+    background: #2b7a49;
+}
+
+.row-action-btn.capability {
+    background: #9b4d2c;
+}
+
+.row-action-btn.capability:hover {
+    background: #b65f38;
+}
+
+/* Контейнер для ячейки сервера */
+.server-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+/* Стили для ссылки сервера */
+.server-link {
+    text-decoration: underline;
+    color: #5db0e6;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.server-link:hover {
+    color: #ffaa44;
+}
+
+/* ==================== ТАБЛИЦА ==================== */
+.table-container {
+    overflow-x: auto;
+    background: #0f1115;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    padding: 0 2px 2px 2px;
+    margin-top: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    color: #e9ecef;
+}
+
+th, td {
+    border: 1px solid #2a2e33;
+    padding: 12px 10px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background-color: #0f2b3b;
+    color: white;
+    font-weight: 600;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    position: relative;
+    vertical-align: middle;
+    padding: 12px 10px;
+}
+
+tbody tr {
+    background-color: #1a1d21;
+    transition: background 0.15s;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #13171c;
+}
+
+tbody tr:hover {
+    background-color: #252a30;
+}
+
+/* Ссылки внутри таблицы */
+a {
+    color: #5db0e6;
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #ffaa44;
+}
+
+/* Цветные ячейки CVSS / EPSS */
+.cvss-cell, .epss-cell {
+    font-weight: 500;
+}
+
+/* ==================== ИНФО-БАР И СЧЕТЧИК ЗАПИСЕЙ ==================== */
+.info-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 18px;
+    background: #0f1115;
+    padding: 12px 20px;
+    border-radius: 40px;
+    color: #b9c8e8;
+    font-size: 0.85rem;
+}
+
+.records-badge {
+    background: #1e2936;
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* ==================== ПАГИНАЦИЯ ==================== */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: #0f1115;
+    border-radius: 60px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    flex-wrap: wrap;
+}
+
+.pagination-btn {
+    background: #1e2a36;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #d4e6ff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    letter-spacing: 0.5px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    min-width: 100px;
+    text-align: center;
+}
+
+.pagination-btn:hover {
+    background: #2e4a6a;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.pagination-btn:active {
+    transform: translateY(1px);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.pagination-btn:disabled:hover {
+    background: #1e2a36;
+    color: #d4e6ff;
+    transform: none;
+}
+
+#pageInfo {
+    color: #d4e6ff;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    margin: 0 5px;
+    padding: 8px 16px;
+    background: #1a1e24;
+    border-radius: 40px;
+    border: 1px solid #3a4048;
+    white-space: nowrap;
+}
+
+/* ==================== МОДАЛЬНОЕ ОКНО ==================== */
+.message-toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #1e2a32e6;
+    backdrop-filter: blur(12px);
+    border-left: 5px solid #007acc;
+    border-radius: 14px;
+    padding: 14px 24px;
+    color: white;
+    font-weight: 500;
+    z-index: 1000;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    font-family: monospace;
+    max-width: 450px;
+    word-break: break-word;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+
+/* ==================== АДАПТИВНОСТЬ ==================== */
+@media (max-width: 1200px) {
+    .search-row input {
+        min-width: 80px;
+        font-size: 0.7rem;
+        padding: 6px 10px;
+    }
+    
+    #Search {
+        padding: 6px 16px;
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 1000px) {
+    th, td {
+        padding: 8px 6px;
+        font-size: 12px;
+    }
+    
+    .row-action-btn,
+    .btn-rescan {
+        padding: 4px 8px;
+        font-size: 0.7rem;
+        min-width: 90px;
+    }
+    
+    .nav-btn {
+        padding: 6px 16px;
+        font-size: 0.75rem;
+    }
+    
+    button, #Search {
+        padding: 6px 16px;
+        font-size: 0.75rem;
+    }
+    
+    .info-bar {
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 20px;
+    }
+    
+    .search-row {
+        justify-content: center;
+    }
+    
+    .records-badge {
+        text-align: center;
+    }
+    
+    .pagination-btn {
+        padding: 6px 16px;
+        font-size: 0.75rem;
+        min-width: 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .nav-buttons {
+        border-radius: 20px;
+        gap: 8px;
+    }
+    
+    .search-row {
+        gap: 6px;
+    }
+    
+    .search-row input {
+        min-width: 70px;
+        font-size: 0.65rem;
+    }
+    
+    .row-action-btn,
+    .btn-rescan {
+        min-width: 80px;
+        padding: 4px 6px;
+        font-size: 0.65rem;
+    }
+    
+    .pagination-container {
+        border-radius: 20px;
+        gap: 8px;
+    }
+    
+    .pagination-btn {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+        min-width: 70px;
+    }
+    
+    #pageInfo {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+        width: 100%;
+        text-align: center;
+        order: -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-btn {
+        padding: 5px 12px;
+        font-size: 0.7rem;
+        width: 100%;
+    }
+    
+    .pagination-btn {
+        padding: 5px 10px;
+        font-size: 0.7rem;
+        min-width: 60px;
+    }
+    
+    .search-row input {
+        min-width: 100%;
+    }
+    
+    #Search {
+        width: 100%;
+    }
+}

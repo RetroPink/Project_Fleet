@@ -1,0 +1,55 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: 
+      max-request-size: 
+      enabled: true
+      file-size-threshold: 
+      location: 
+
+server:
+  port: 
+  ssl:
+    enabled: true
+    client-auth: need  
+    protocol: TLS
+    enabled-protocols: TLSv1.2,TLSv1.3
+    
+    key-store: classpath:server-keystore.jks
+    key-store-password: changeit
+    key-store-type: JKS
+    key-alias: server-cert
+    
+    trust-store: classpath:server-truststore.jks
+    trust-store-password: changeit
+    trust-store-type: JKS
+
+  connection-timeout: 
+  tomcat:
+    max-swallow-size: 
+    max-http-form-post-size: 
+
+dreadnought:
+  mtls:
+
+    client:
+      key-store: classpath:client-keystore.p12
+      key-store-password: ${CLIENT_KEYSTORE_PASSWORD:changeit}
+      key-store-type: PKCS12
+      
+    
+      trust-store: classpath:client-truststore.jks
+      trust-store-password: ${CLIENT_TRUSTSTORE_PASSWORD:changeit}
+      trust-store-type: JKS
+    
+    trusted-certificates: ${TRUSTED_CERTS:}
+
+  services:
+    mothership: 
+    
+    client:
+      connect-timeout:
+      read-timeout: 
+      write-timeout: 
+      max-retries: 
+      max-in-memory-size: 
